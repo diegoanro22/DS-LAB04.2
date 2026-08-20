@@ -1,0 +1,4 @@
+# Datos derivados y descargas locales de Persona 1.
+data/
+outputs/
+__pycache__/
