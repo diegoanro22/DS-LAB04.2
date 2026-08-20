@@ -4,3 +4,4 @@ rasterio
 jupyter
 ipykernel
 openeo
+matplotlib
