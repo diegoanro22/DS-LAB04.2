@@ -6,3 +6,5 @@ ipykernel
 openeo
 matplotlib
 scikit-learn
+shap
+reportlab

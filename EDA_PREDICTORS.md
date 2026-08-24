@@ -1,8 +1,8 @@
 # EDA y conjunto de predictores
 
-El análisis se ejecuta con `python eda_predictors.py` una vez que los
-ejercicios 1 y 2 hayan generado `outputs/tables/ml_pixels_with_label.csv.gz`.
-No descarga datos ni modifica los resultados de otras personas.
+El análisis se ejecuta desde las celdas de Ejercicio 3 de `Lab4P2.ipynb` una vez
+que los ejercicios 1 y 2 hayan generado `outputs/tables/ml_pixels_with_label.csv.gz`.
+No descarga datos ni modifica los resultados de las demás etapas.
 
 ## Columnas publicadas para entrenamiento
 
@@ -40,3 +40,21 @@ complementarse con validación espacial, temporal y de transferencia entre
 lagos. No se añadieron variables climáticas: no se dispone de una observación
 externa diaria verificada para cada combinación lago-fecha, por lo que usar
 promedios anuales introduciría una correspondencia temporal inválida.
+
+## Explicabilidad, mapas e informe final
+
+Tras ejecutar los ejercicios 4 y 5, ejecute la última sección del notebook (o
+`python final_analysis.py`). El modelo final se selecciona por *recall* medio
+en las validaciones no aleatorias, porque los falsos negativos son el error
+ambiental prioritario; F1 y ROC-AUC solo resuelven empates reproducibles.
+
+El cierre genera importancia por permutación y SHAP usando solo los seis
+predictores permitidos; mapas agregados por lago de probabilidad, clase
+observada, acierto, falsos positivos y falsos negativos; y
+`output/pdf/Informe_Final_Lab4P2.pdf`. La escala de probabilidad es común a
+ambos lagos: 0, .25, .50, .75 y 1.
+
+La probabilidad modelada describe un patrón predictivo condicionado a B06,
+ubicación, fecha y lago; no demuestra causalidad ambiental. B03, B04, B08,
+NDVI, NDWI, `cianobacteria_ug_l`, la etiqueta y las bandas/transformaciones de
+CyanoLakes se mantienen fuera de X.
